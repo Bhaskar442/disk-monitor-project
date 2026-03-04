@@ -9,6 +9,7 @@ echo "disk usage is $USAGE%"
 if [ "$USAGE" -gt "$THRESHOLD" ]; then
        echo "Warning:disk usage exceeded $THRESHOLD%"
 else
- echo "disk usage is normal"
+
+       	echo "disk usage is normal"
 fi
 
