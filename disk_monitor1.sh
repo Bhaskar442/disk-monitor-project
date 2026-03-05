@@ -1,0 +1,14 @@
+#!/bin/bash
+THRESHOLD=80
+
+df -h | awk 'NR>1 {print$5,$6}'| while read output
+do 
+	USAGE=$(echo $output | awk '{print$1}'| sed 's/%//')
+	PARTITION=$(echo $output | awk '{print $2}')
+	if [ "$USAGE" -gt "$THRESHOLD" ]; then
+		echo "warning: disk usage is high $PARTITION ($USAGE%)"
+	else
+		echo "disk usage is normal on $PARTITION"
+	fi
+done
+
