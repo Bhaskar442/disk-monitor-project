@@ -1,6 +1,7 @@
 #!/bin/bash
 THRESHOLD=80
 EMAIL="rbhaskar997@gmail.com"
+LOGFILE="/var/log/disk1.log"
 
 df -h | awk 'NR>1 {print$5,$6}'| while read output
 do 
@@ -9,7 +10,7 @@ do
 	if [ "$USAGE" -gt "$THRESHOLD" ]; then
 		echo "warning: disk usage is high $PARTITION ($USAGE%)" | mail -s "disk usage alert on server" $EMAIL
 	else
-		echo "disk usage is normal on $PARTITION"
+		echo "disk usage is normal on $PARTITION" >> $LOGFILE
 	fi
 done
 
